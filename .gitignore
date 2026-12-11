@@ -1,20 +1,38 @@
+<<<<<<< HEAD
 ﻿# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
+=======
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+>>>>>>> 9250dc7354dbe6f44f460219bc8f662149a18a07
 
 # Virtual environments
 .venv/
 venv/
 env/
 
+<<<<<<< HEAD
 # Secrets
+=======
+# Secrets and local configuration
+>>>>>>> 9250dc7354dbe6f44f460219bc8f662149a18a07
 .env
 .env.*
 !.env.example
 .streamlit/secrets.toml
 
+<<<<<<< HEAD
 # Runtime logs and local data
+=======
+# Local runtime data and audit logs
+>>>>>>> 9250dc7354dbe6f44f460219bc8f662149a18a07
 data/runtime/*
 !data/runtime/.gitkeep
 
