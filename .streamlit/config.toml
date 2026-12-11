@@ -1,0 +1,14 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#8C7BFF"
+backgroundColor = "#0A0C10"
+secondaryBackgroundColor = "#151922"
+textColor = "#E3E6ED"
+borderColor = "#232833"
+baseRadius = "4px"

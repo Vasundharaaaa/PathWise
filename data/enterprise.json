@@ -1,0 +1,456 @@
+{
+  "environment": {
+    "name": "Northstar Synthetic Enterprise",
+    "classification": "Synthetic demonstration dataset",
+    "version": "2.2"
+  },
+  "identities": [
+    {
+      "id": "U001",
+      "name": "Alice Morgan",
+      "type": "user",
+      "owner": "Engineering",
+      "department": "Engineering",
+      "job_title": "Senior Software Engineer",
+      "status": "Active",
+      "mfa_enabled": true,
+      "last_login": "2026-12-10",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "U002",
+      "name": "Bob Chen",
+      "type": "user",
+      "owner": "Infrastructure",
+      "department": "Infrastructure",
+      "job_title": "Infrastructure Engineer",
+      "status": "Active",
+      "mfa_enabled": true,
+      "last_login": "2026-12-09",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "U003",
+      "name": "Carol Diaz",
+      "type": "user",
+      "owner": "Finance",
+      "department": "Finance",
+      "job_title": "Finance Analyst",
+      "status": "Active",
+      "mfa_enabled": true,
+      "last_login": "2026-12-08",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "U004",
+      "name": "David Kim",
+      "type": "user",
+      "owner": "DevOps",
+      "department": "DevOps",
+      "job_title": "DevOps Engineer",
+      "status": "Active",
+      "mfa_enabled": true,
+      "last_login": "2026-12-10",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "U005",
+      "name": "Emma Wilson",
+      "type": "user",
+      "owner": "People Operations",
+      "department": "People Operations",
+      "job_title": "HR Operations Specialist",
+      "status": "Active",
+      "mfa_enabled": false,
+      "last_login": "2026-11-28",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "U006",
+      "name": "Frank Patel",
+      "type": "user",
+      "owner": "Data Engineering",
+      "department": "Data Engineering",
+      "job_title": "Data Engineer",
+      "status": "Active",
+      "mfa_enabled": true,
+      "last_login": "2026-12-07",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "U007",
+      "name": "Grace Taylor",
+      "type": "user",
+      "owner": "Business Operations",
+      "department": "Business Operations",
+      "job_title": "Business Operations Associate",
+      "status": "Inactive",
+      "mfa_enabled": false,
+      "last_login": "2026-12-01",
+      "data_source": "Synthetic demonstration attribute; account intentionally disabled"
+    },
+    {
+      "id": "U008",
+      "name": "Vendor Support",
+      "type": "user",
+      "owner": "External Services",
+      "department": "External Services",
+      "job_title": "External Support Analyst",
+      "status": "Inactive",
+      "mfa_enabled": false,
+      "last_login": "2026-12-05",
+      "data_source": "Synthetic demonstration attribute; account intentionally disabled"
+    },
+    {
+      "id": "A001",
+      "name": "Cloud Admin",
+      "type": "user",
+      "owner": "Cloud Platform",
+      "department": "Cloud Platform",
+      "job_title": "Cloud Administrator",
+      "status": "Active",
+      "mfa_enabled": true,
+      "last_login": "2026-12-10",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "S001",
+      "name": "Backup Service",
+      "type": "service_account",
+      "owner": "Infrastructure",
+      "department": "Infrastructure",
+      "job_title": "Backup Automation Service",
+      "status": "Active",
+      "mfa_enabled": false,
+      "last_login": "2026-12-10",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "S002",
+      "name": "CI Runner",
+      "type": "service_account",
+      "owner": "DevOps",
+      "department": "DevOps",
+      "job_title": "Continuous Integration Runner",
+      "status": "Active",
+      "mfa_enabled": false,
+      "last_login": "2026-12-10",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "S003",
+      "name": "Payroll Integration",
+      "type": "service_account",
+      "owner": "Finance",
+      "department": "Finance",
+      "job_title": "Payroll Integration Service",
+      "status": "Active",
+      "mfa_enabled": false,
+      "last_login": "2026-12-09",
+      "data_source": "Synthetic demonstration attribute"
+    },
+    {
+      "id": "S004",
+      "name": "Monitoring Agent",
+      "type": "service_account",
+      "owner": "Security Operations",
+      "department": "Security Operations",
+      "job_title": "Monitoring Collection Agent",
+      "status": "Active",
+      "mfa_enabled": false,
+      "last_login": "2026-12-10",
+      "data_source": "Synthetic demonstration attribute"
+    }
+  ],
+  "roles": [
+    {
+      "id": "R001",
+      "name": "Developer"
+    },
+    {
+      "id": "R002",
+      "name": "Backup Operator"
+    },
+    {
+      "id": "R003",
+      "name": "Administrator"
+    },
+    {
+      "id": "R004",
+      "name": "Finance Analyst"
+    },
+    {
+      "id": "R005",
+      "name": "DevOps Engineer"
+    },
+    {
+      "id": "R006",
+      "name": "Helpdesk Operator"
+    },
+    {
+      "id": "R007",
+      "name": "Data Engineer"
+    },
+    {
+      "id": "R008",
+      "name": "Cloud Read Only"
+    }
+  ],
+  "relationships": [
+    {
+      "source": "U001",
+      "target": "R001",
+      "permission": "member"
+    },
+    {
+      "source": "R001",
+      "target": "S001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Developer role has inherited access to the backup service"
+    },
+    {
+      "source": "S001",
+      "target": "R002",
+      "permission": "member"
+    },
+    {
+      "source": "R002",
+      "target": "R003",
+      "permission": "can_escalate",
+      "remediation_cost": 8,
+      "rationale": "Backup operator role can escalate to administrator"
+    },
+    {
+      "source": "R003",
+      "target": "A001",
+      "permission": "admin_access",
+      "remediation_cost": 10,
+      "rationale": "Administrator role grants cloud administrator access"
+    },
+    {
+      "source": "R002",
+      "target": "SRV001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Backup operator can access backup server"
+    },
+    {
+      "source": "R003",
+      "target": "DB001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Administrator role can access customer database"
+    },
+    {
+      "source": "A001",
+      "target": "CLD001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Cloud administrator can access cloud console"
+    },
+    {
+      "source": "U002",
+      "target": "R002",
+      "permission": "member"
+    },
+    {
+      "source": "U003",
+      "target": "R004",
+      "permission": "member"
+    },
+    {
+      "source": "R004",
+      "target": "PAY001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Finance analyst role can access payroll database"
+    },
+    {
+      "source": "U004",
+      "target": "R005",
+      "permission": "member"
+    },
+    {
+      "source": "R005",
+      "target": "S002",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "DevOps role can invoke CI runner"
+    },
+    {
+      "source": "S002",
+      "target": "R003",
+      "permission": "can_escalate",
+      "remediation_cost": 8,
+      "rationale": "CI runner service identity has an administrator escalation path"
+    },
+    {
+      "source": "R005",
+      "target": "SRC001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "DevOps role can access source repository"
+    },
+    {
+      "source": "U005",
+      "target": "R006",
+      "permission": "member"
+    },
+    {
+      "source": "R006",
+      "target": "HR001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Helpdesk role can access HR vault"
+    },
+    {
+      "source": "R006",
+      "target": "R008",
+      "permission": "can_escalate",
+      "remediation_cost": 7,
+      "rationale": "Helpdesk role can assume cloud read-only role"
+    },
+    {
+      "source": "R008",
+      "target": "CLD001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Cloud read-only role can access cloud console"
+    },
+    {
+      "source": "U006",
+      "target": "R007",
+      "permission": "member"
+    },
+    {
+      "source": "R007",
+      "target": "DB001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Data engineering role can access customer database"
+    },
+    {
+      "source": "R007",
+      "target": "PROD001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Data engineering role can access production API"
+    },
+    {
+      "source": "S003",
+      "target": "R004",
+      "permission": "member"
+    },
+    {
+      "source": "R008",
+      "target": "WIKI001",
+      "permission": "can_access",
+      "remediation_cost": 1,
+      "rationale": "Cloud read-only role can access internal wiki"
+    },
+    {
+      "source": "S004",
+      "target": "R006",
+      "permission": "member"
+    },
+    {
+      "source": "R006",
+      "target": "SIEM001",
+      "permission": "can_access",
+      "remediation_cost": 3,
+      "rationale": "Helpdesk role can access monitoring workspace"
+    }
+  ],
+  "assets": [
+    {
+      "id": "DB001",
+      "name": "Customer Database",
+      "sensitivity": "critical",
+      "owner": "Data Platform",
+      "description": "Customer records and account data"
+    },
+    {
+      "id": "SRV001",
+      "name": "Backup Server",
+      "sensitivity": "high",
+      "owner": "Infrastructure",
+      "description": "Enterprise backup and restore infrastructure"
+    },
+    {
+      "id": "CLD001",
+      "name": "Cloud Console",
+      "sensitivity": "critical",
+      "owner": "Cloud Platform",
+      "description": "Cloud control plane"
+    },
+    {
+      "id": "PAY001",
+      "name": "Payroll Database",
+      "sensitivity": "critical",
+      "owner": "Finance Systems",
+      "description": "Payroll and compensation records"
+    },
+    {
+      "id": "SRC001",
+      "name": "Source Code Repository",
+      "sensitivity": "high",
+      "owner": "Engineering",
+      "description": "Internal source code and build definitions"
+    },
+    {
+      "id": "HR001",
+      "name": "HR Vault",
+      "sensitivity": "high",
+      "owner": "People Operations",
+      "description": "Employee and HR records"
+    },
+    {
+      "id": "SIEM001",
+      "name": "Monitoring Workspace",
+      "sensitivity": "medium",
+      "owner": "Security Operations",
+      "description": "Operational monitoring workspace"
+    },
+    {
+      "id": "WIKI001",
+      "name": "Internal Wiki",
+      "sensitivity": "low",
+      "owner": "Business Operations",
+      "description": "General internal documentation"
+    },
+    {
+      "id": "PROD001",
+      "name": "Production API",
+      "sensitivity": "critical",
+      "owner": "Platform Engineering",
+      "description": "Production service API"
+    }
+  ],
+  "protected_workflows": [
+    {
+      "id": "WF001",
+      "name": "Backup restore operations",
+      "source": "U002",
+      "target": "SRV001",
+      "owner": "Infrastructure",
+      "description": "Infrastructure operator must retain backup server access"
+    },
+    {
+      "id": "WF002",
+      "name": "Finance payroll review",
+      "source": "U003",
+      "target": "PAY001",
+      "owner": "Finance",
+      "description": "Finance analyst must retain payroll database access"
+    },
+    {
+      "id": "WF003",
+      "name": "DevOps source maintenance",
+      "source": "U004",
+      "target": "SRC001",
+      "owner": "DevOps",
+      "description": "DevOps engineer must retain source repository access"
+    }
+  ]
+}
